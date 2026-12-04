@@ -1490,7 +1490,7 @@ html[lang="uk"] .info h6::first-letter {
 }
 
 /* ---------- podstrona z grą ---------- */
-.game-section { padding-top: 3rem; }
+.game-section { padding-top: 148px; }
 .game-lead {
   max-width: 780px;
   margin: 0 auto 1.6rem;
@@ -1530,6 +1530,7 @@ html[lang="uk"] .info h6::first-letter {
   opacity: 0.75;
 }
 @media (max-width: 768px) {
+  .game-section { padding-top: 116px; }
   .game-frame-wrap { aspect-ratio: 3 / 4; border-radius: 10px; }
   .game-lead { font-size: 0.95rem; }
 }
