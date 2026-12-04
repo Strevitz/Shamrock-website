@@ -47,3 +47,9 @@ Go to this [link](https://propertie.netlify.app/) and choose your favourite apar
 ## Link to Rails Application
 
 [rails application](https://github.com/Strevitz/real-estate-website)
+
+## Gra „Shamrock: Kolejka”
+
+Podstrona `/gra` (`/en/game`, `/ua/game`) osadza grę z katalogu `public/gra/play`.
+Źródło gry to osobne repozytorium `Strevitz/shamrock-kolejka` — po zmianach w grze
+skopiuj tam `index.html`, `style.css`, `game.js` i `assets/` do `public/gra/play/`.

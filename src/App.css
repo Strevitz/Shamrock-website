@@ -1488,3 +1488,68 @@ html[lang="uk"] .info h6::first-letter {
     transform: none;
   }
 }
+
+/* ---------- podstrona z grą ---------- */
+.game-section { padding-top: 3rem; }
+.game-lead {
+  max-width: 780px;
+  margin: 0 auto 1.6rem;
+  text-align: center;
+  opacity: 0.9;
+}
+.game-frame-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  border: 1px solid rgba(64, 209, 129, 0.35);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #070b12;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  aspect-ratio: 16 / 10;
+}
+.game-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  justify-content: center;
+  margin: 1.4rem auto 0.6rem;
+}
+.game-note {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+@media (max-width: 768px) {
+  .game-frame-wrap { aspect-ratio: 3 / 4; border-radius: 10px; }
+  .game-lead { font-size: 0.95rem; }
+}
+.game-actions .btn-secondary {
+  display: inline-block;
+  text-decoration: none;
+  letter-spacing: var(--mainSpacing);
+  color: #40d181;
+  background: transparent;
+  padding: 0.4rem 0.9rem;
+  border: 3px solid #40d181;
+  transition: var(--mainTransition);
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+.game-actions .btn-secondary:hover {
+  background: #40d181;
+  color: #070b12;
+}
+
+.home-game-teaser { text-align: center; padding-bottom: 2rem; }
+.home-game-teaser .game-actions { margin-top: 0.4rem; }
