@@ -105,7 +105,7 @@ async function main() {
     services = Object.assign({}, FALLBACK_SERVICES, services || {});
   }
 
-  const pageKeys = ["home", "team", "booking", "media", "friends", "contact", "membership", "privacy"];
+  const pageKeys = ["home", "team", "booking", "media", "friends", "contact", "membership", "privacy", "game"];
   const routes = [];
 
   pageKeys.forEach((key) => {
@@ -167,6 +167,9 @@ async function main() {
             const href = ROUTES.booking[r.lang] + "/" + serviceSlug(slug, r.lang);
             return '<li><a href="' + esc(encodeURI(href)) + '">' + esc(clean(s.name)) + "</a> – " + esc(s.price) + " " + esc(t.currency) + ", " + esc(s.size) + " " + esc(t.min) + "</li>";
           }).join("") + "</ul>";
+        }
+        if (r.key === "game") {
+          body += '<p><a href="' + ORIGIN + '/gra/play/index.html">' + esc(t.game.open) + "</a></p>";
         }
         crumbs = [[t.nav.home, homeUrl], [h1, abs(r.path)]];
       }

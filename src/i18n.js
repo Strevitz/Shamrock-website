@@ -12,6 +12,7 @@ export const ROUTES = {
   friends: { pl: "/przyjaciele", en: "/en/friends", uk: "/ua/friends" },
   contact: { pl: "/kontakt", en: "/en/contact", uk: "/ua/contact" },
   membership: { pl: "/membership", en: "/en/membership", uk: "/ua/membership" },
+  game: { pl: "/gra", en: "/en/game", uk: "/ua/game" },
   privacy: { pl: "/polityka-prywatności", en: "/en/privacy", uk: "/ua/privacy" },
 };
 
@@ -186,6 +187,7 @@ export const STRINGS = {
       friends: "Przyjaciele",
       contact: "Kontakt",
       membership: "Klub",
+      game: "Gra",
     },
     langSwitch: "EN",
     langSwitchLabel: "English version",
@@ -347,6 +349,16 @@ export const STRINGS = {
       { day: "Sobota", hours: "9:00 – 18:00" },
       { day: "Niedziela", hours: "nieczynne" },
     ],
+    game: {
+      title: "Shamrock: Kolejka",
+      lead: "Jesteś klientem w naszym lokalu przy Widok 10. Masz numerek, resztkę cierpliwości i pecha. Przetrwaj wizytę, uniknij hazardów i wyjdź z fryzurą.",
+      note: "Sterowanie: WASD lub strzałki, E przy gadaniu i fotelu, F zmienia wariant podłogi. Na telefonie gałka i przycisk E.",
+      open: "otwórz na pełnym ekranie",
+      booking: "zarezerwuj prawdziwą wizytę",
+      teaserTitle: "Zagraj w naszą grę",
+      teaserText: "Shamrock: Kolejka to zrobiona na naszym lokalu gra w stylu GTA 1. Wcielasz się w klienta, bierzesz numerek i próbujesz przetrwać wizytę.",
+      teaserBtn: "gram",
+    },
     meta: {
       siteTitle: "Barber Warszawa Centrum – Shamrock Barber Shop, ul. Widok 10",
       suffix: "Shamrock Barber Shop Warszawa",
@@ -358,6 +370,7 @@ export const STRINGS = {
       friends: ["Przyjaciele", "Marki i partnerzy, z którymi współpracuje Shamrock Barber Shop Warszawa."],
       membership: ["Klub Szamrokersów", "Członkostwo w Shamrock Barber Shop: -10% na usługi i kosmetyki, Priority Booking i Personal Concierge. Są klienci. Są Szamrokersi."],
       privacy: ["Polityka prywatności", "Polityka prywatności i plików cookies serwisu shamrockbarber.com."],
+      game: ["Gra Shamrock: Kolejka", "Zagraj w grę Shamrock: Kolejka – top-down w stylu GTA 1 osadzona w prawdziwym barbershopie Shamrock przy ul. Widok 10 w Warszawie."],
       notFound: ["Nie znaleziono strony", "Ta strona nie istnieje. Wróć na stronę główną Shamrock Barber Shop."],
       service: (name, price, size) => [
         `${name} Warszawa – ${price} zł`,
@@ -383,6 +396,7 @@ export const STRINGS = {
       friends: "Friends",
       contact: "Contact",
       membership: "Club",
+      game: "Game",
     },
     langSwitch: "PL",
     langSwitchLabel: "Wersja polska",
@@ -544,6 +558,16 @@ export const STRINGS = {
       { day: "Saturday", hours: "9:00 – 18:00" },
       { day: "Sunday", hours: "closed" },
     ],
+    game: {
+      title: "Shamrock: The Queue",
+      lead: "You are a client in our shop at Widok 10. You have a ticket, the last shred of patience and bad luck. Survive the visit and leave with a haircut.",
+      note: "Controls: WASD or arrow keys, E to talk and sit, F changes the floor style. On mobile use the stick and the E button.",
+      open: "open full screen",
+      booking: "book a real appointment",
+      teaserTitle: "Play our game",
+      teaserText: "Shamrock: The Queue is a GTA 1 style game built on our shop. You are a client with a ticket trying to survive the visit.",
+      teaserBtn: "play",
+    },
     meta: {
       siteTitle: "Barber Warsaw City Centre – Shamrock Barber Shop, Widok 10",
       suffix: "Shamrock Barber Shop Warsaw",
@@ -555,6 +579,7 @@ export const STRINGS = {
       friends: ["Friends", "Brands and partners working with Shamrock Barber Shop Warsaw."],
       membership: ["Szamrokers Club", "Shamrock Barber Shop membership: 10% off services and products, Priority Booking and Personal Concierge. Join the Szamrokers."],
       privacy: ["Privacy policy", "Privacy and cookie policy of shamrockbarber.com."],
+      game: ["Shamrock: The Queue game", "Play Shamrock: The Queue – a GTA 1 style top-down game set in the real Shamrock Barber Shop at Widok 10 in Warsaw."],
       notFound: ["Page not found", "This page doesn't exist. Go back to the Shamrock Barber Shop home page."],
       service: (name, price, size) => [
         `${name} in Warsaw – ${price} PLN`,
@@ -580,6 +605,7 @@ export const STRINGS = {
       friends: "Друзі",
       contact: "Контакти",
       membership: "Клуб",
+      game: "Гра",
     },
     langSwitch: "UA",
     langSwitchLabel: "Українська версія",
@@ -741,6 +767,16 @@ export const STRINGS = {
       { day: "Субота", hours: "9:00 – 18:00" },
       { day: "Неділя", hours: "вихідний" },
     ],
+    game: {
+      title: "Shamrock: Черга",
+      lead: "Ти клієнт у нашому барбершопі на Widok 10. Маєш номерок, рештки терпіння і невдачу. Переживи візит і вийди зі стрижкою.",
+      note: "Керування: WASD або стрілки, E — говорити й сідати, F — змінити підлогу. На телефоні — стік і кнопка E.",
+      open: "відкрити на весь екран",
+      booking: "записатися на справжній візит",
+      teaserTitle: "Заграй у нашу гру",
+      teaserText: "Shamrock: Черга — гра у стилі GTA 1, зроблена на основі нашого барбершопу. Ти клієнт із номерком, який намагається пережити візит.",
+      teaserBtn: "грати",
+    },
     meta: {
       siteTitle: "Барбершоп Варшава центр – Shamrock Barber Shop, вул. Widok 10",
       suffix: "Shamrock Barber Shop Варшава",
@@ -752,6 +788,7 @@ export const STRINGS = {
       friends: ["Друзі", "Бренди та партнери, з якими співпрацює Shamrock Barber Shop Варшава."],
       membership: ["Клуб Шамрокерів", "Членство Shamrock Barber Shop: знижка 10% на послуги й косметику, Priority Booking і Personal Concierge."],
       privacy: ["Політика конфіденційності", "Політика конфіденційності та файлів cookies сайту shamrockbarber.com."],
+      game: ["Гра Shamrock: Черга", "Заграй у Shamrock: Черга – гра top-down у стилі GTA 1, дія якої відбувається в справжньому барбершопі Shamrock на вул. Widok 10 у Варшаві."],
       notFound: ["Сторінку не знайдено", "Такої сторінки не існує. Повернися на головну сторінку Shamrock Barber Shop."],
       service: (name, price, size) => [
         `${name} Варшава – ${price} zł`,

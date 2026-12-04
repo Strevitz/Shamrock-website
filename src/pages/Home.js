@@ -7,11 +7,13 @@ import CurrentOffers from "../components/CurrentOffers";
 import News from "../components/News";
 import Footer from "../components/Footer";
 import PageMeta from "../components/PageMeta";
+import Title from "../components/Title";
+import { Link } from "react-router-dom";
 import { PHONE_DISPLAY, PHONE_HREF, BOOKSY_URL } from "../siteInfo";
 import { useLang } from "../i18n";
 
 const Home = () => {
-  const { t } = useLang();
+  const { t, to } = useLang();
   return (
     <div className="page">
       <PageMeta />
@@ -31,6 +33,15 @@ const Home = () => {
       <LocalIntro />
       <CurrentOffers />
       <News />
+      <section className="services home-game-teaser">
+        <Title title={t.game.teaserTitle} />
+        <p className="game-lead">{t.game.teaserText}</p>
+        <div className="game-actions">
+          <Link to={to("game")} className="btn-primary">
+            {t.game.teaserBtn}
+          </Link>
+        </div>
+      </section>
       <Footer />
     </div>
   );
