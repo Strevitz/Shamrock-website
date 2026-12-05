@@ -58,6 +58,7 @@ export default function Footer() {
                 <h4>{f.customer}</h4>
                 <ul>
                   <li><Link to={to("booking")}>{t.nav.booking}</Link></li>
+                  <li><Link to={to("academy")}>{t.nav.academy}</Link></li>
                   <li><Link to={to("contact")}>{t.nav.contact}</Link></li>
                   <li><Link to={to("privacy")}>{f.privacy}</Link></li>
                   <li>
