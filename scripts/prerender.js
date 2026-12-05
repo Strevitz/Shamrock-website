@@ -105,7 +105,7 @@ async function main() {
     services = Object.assign({}, FALLBACK_SERVICES, services || {});
   }
 
-  const pageKeys = ["home", "team", "booking", "media", "friends", "contact", "membership", "privacy", "game"];
+  const pageKeys = ["home", "team", "booking", "media", "friends", "contact", "membership", "privacy", "game", "academy"];
   const routes = [];
 
   pageKeys.forEach((key) => {
@@ -167,6 +167,38 @@ async function main() {
             const href = ROUTES.booking[r.lang] + "/" + serviceSlug(slug, r.lang);
             return '<li><a href="' + esc(encodeURI(href)) + '">' + esc(clean(s.name)) + "</a> – " + esc(s.price) + " " + esc(t.currency) + ", " + esc(s.size) + " " + esc(t.min) + "</li>";
           }).join("") + "</ul>";
+        }
+        if (r.key === "academy") {
+          const a = t.academy;
+          h1 = a.title;
+          body =
+            "<p>" + esc(a.lead) + "</p>" +
+            "<ul>" + a.stats.map((s) => "<li>" + esc(s[0]) + " " + esc(s[1]) + "</li>").join("") + "</ul>" +
+            "<h2>" + esc(a.changeTitle) + "</h2>" + a.changeText.map((p) => "<p>" + esc(p) + "</p>").join("") +
+            "<h2>" + esc(a.benefitsTitle) + "</h2><ul>" + a.benefits.map((b) => "<li>" + esc(b.t) + " – " + esc(b.d) + "</li>").join("") + "</ul>" +
+            "<h2>" + esc(a.trainersTitle) + "</h2>" + a.trainersText.map((p) => "<p>" + esc(p) + "</p>").join("") +
+            "<h2>" + esc(a.programTitle) + "</h2><ol>" + a.modules.map((m) => "<li>" + esc(m.t) + " (" + esc(m.h) + ") – " + esc(m.d) + "</li>").join("") + "</ol>" +
+            "<h2>" + esc(a.contactTitle) + "</h2><p>" + esc(a.contactText) + ' <a href="tel:' + PHONE.replace(/ /g, "") + '">' + esc(PHONE) + '</a> · <a href="mailto:info@shamrockbarber.com">info@shamrockbarber.com</a></p>';
+          extraLd.push({
+            "@context": "https://schema.org",
+            "@type": "Course",
+            name: "Barber Academy by Shamrock – " + a.title,
+            description: desc,
+            inLanguage: r.lang,
+            url: abs(r.path),
+            provider: { "@id": ORIGIN + "/#barbershop" },
+            hasCourseInstance: {
+              "@type": "CourseInstance",
+              courseMode: "onsite",
+              courseWorkload: "PT160H",
+              location: { "@id": ORIGIN + "/#barbershop" },
+            },
+          });
+          extraLd.push({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: a.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          });
         }
         if (r.key === "game") {
           body += '<p><a href="' + ORIGIN + '/gra/play/index.html">' + esc(t.game.open) + "</a></p>";
@@ -238,6 +270,10 @@ async function main() {
     if (r.kind === "page" && r.key === "membership") {
       html = setMetaTag(html, "property", "og:image", ORIGIN + "/og-klub.jpg");
       html = setMetaTag(html, "name", "twitter:image", ORIGIN + "/og-klub.jpg");
+    }
+    if (r.kind === "page" && r.key === "academy") {
+      html = setMetaTag(html, "property", "og:image", ORIGIN + "/og-akademia.jpg");
+      html = setMetaTag(html, "name", "twitter:image", ORIGIN + "/og-akademia.jpg");
     }
     html = html.replace("</head>", links + extraLd.map(jsonLd).join("") + "</head>");
     html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, noscript);

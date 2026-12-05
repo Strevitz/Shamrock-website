@@ -7,6 +7,7 @@ import Friends from "./pages/Friends";
 import Polityka from "./pages/Polityka";
 import Media from "./pages/Media";
 import Game from "./pages/Game";
+import Academy from "./pages/Academy";
 import Kontakt from "./pages/Kontakt";
 import Membership from "./pages/Membership";
 import MemberAccount from "./pages/MemberAccount";
@@ -35,6 +36,7 @@ class App extends Component {
                   <Route exact path={["/rezerwacje", "/en/booking", "/ua/booking"]} component={About} />
                   <Route exact path={["/media", "/en/media", "/ua/media"]} component={Media} />
                   <Route exact path={["/gra", "/en/game", "/ua/game"]} component={Game} />
+                  <Route exact path={["/akademia", "/en/academy", "/ua/academy"]} component={Academy} />
                   <Route exact path={["/przyjaciele", "/en/friends", "/ua/friends"]} component={Friends} />
                   <Route
                     exact
