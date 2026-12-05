@@ -10,7 +10,7 @@ import photoWork from "../images/gallery/shamrock-03.jpg";
 import photoDetail from "../images/akademia/akademia-detal.jpg";
 import photoChairs from "../images/gallery/shamrock-05.jpg";
 
-// Podstrona Barber Academy by Shamrock: indywidualny program 160 h,
+// Podstrona Barber Academy by Shamrock: indywidualny program 120 h,
 // skierowany głównie do osób, które chcą się przebranżowić.
 // Cena nie jest podawana – kontakt telefoniczny lub e-mail.
 const PHOTOS = [

@@ -190,7 +190,7 @@ async function main() {
             hasCourseInstance: {
               "@type": "CourseInstance",
               courseMode: "onsite",
-              courseWorkload: "PT160H",
+              courseWorkload: "PT120H",
               location: { "@id": ORIGIN + "/#barbershop" },
             },
           });
