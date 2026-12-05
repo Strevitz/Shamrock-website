@@ -1786,3 +1786,40 @@ html[lang="uk"] .info h6::first-letter {
 .academy .academy-module p { font-size: 0.95rem !important; }
 /* baner akademii pod stałą belką nawigacji */
 .academy .academy-hero { padding-top: 76px; }
+
+/* Akademia: formularz zgłoszeniowy */
+.academy-apply { padding-bottom: 0; }
+.academy-form { max-width: 820px; margin: 0 auto; text-align: left; }
+.academy-form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem 1.4rem; }
+.academy-form label { display: flex; flex-direction: column; gap: 0.4rem; margin: 0; }
+.academy-form label > span { font-size: 0.85rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.06em; color: var(--academyInk); }
+.academy-form input,
+.academy-form select,
+.academy-form textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #cfc6d8;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--academyInk);
+  font: inherit;
+  font-size: 1rem;
+}
+.academy-form textarea { resize: vertical; min-height: 120px; }
+.academy-form input:focus,
+.academy-form select:focus,
+.academy-form textarea:focus { outline: none; border-color: var(--academyPurple); box-shadow: 0 0 0 3px rgba(90, 42, 132, 0.18); }
+.academy-form-wide { grid-column: 1 / -1; }
+.academy-form .academy-form-check { flex-direction: row; align-items: flex-start; gap: 0.6rem; margin-top: 1.2rem; font-size: 0.95rem; line-height: 1.5; }
+.academy-form .academy-form-check input { width: auto; margin-top: 0.25rem; flex-shrink: 0; }
+.academy-form .academy-form-check span { font-weight: normal; text-transform: none; letter-spacing: 0; font-size: 0.95rem; color: var(--academyInk); }
+.academy-form-check a { color: var(--academyPurple); text-decoration: underline; }
+.academy-form-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.academy-form-submit { margin-top: 1.4rem; cursor: pointer; font-family: inherit; }
+.academy-form-submit:disabled { opacity: 0.6; cursor: wait; }
+.academy .academy-form-msg { max-width: 820px; margin: 1rem auto 0 !important; padding: 0.9rem 1.1rem; border-radius: 6px; font-size: 1rem !important; line-height: 1.5; }
+.academy-form-msg--err { background: #fdecec; color: #8a1f1f; }
+.academy-form-msg--ok { background: #eaf6ee; color: #1d5b33; text-align: center; }
+@media (max-width: 640px) {
+  .academy-form-grid { grid-template-columns: 1fr; }
+}

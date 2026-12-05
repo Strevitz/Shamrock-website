@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import Title from "../components/Title";
 import Footer from "../components/Footer";
 import PageMeta from "../components/PageMeta";
@@ -19,8 +20,110 @@ const PHOTOS = [
   { src: photoChairs, pos: "50% 45%" },
 ];
 
+const EMPTY = { fullName: "", phone: "", email: "", work: "", studies: "", status: "", message: "", consent: false, website: "" };
+
+// Formularz zgłoszeniowy – wysyła dane do funkcji Netlify academy-apply (e-mail na info@).
+const ApplicationForm = ({ f, lang, privacyPath }) => {
+  const [v, setV] = useState(EMPTY);
+  const [state, setState] = useState({ busy: false, ok: false, err: "" });
+  const set = (k) => (e) => setV({ ...v, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value });
+
+  const submit = async (e) => {
+    e.preventDefault();
+    if (!v.fullName.trim() || !v.phone.trim() || !v.email.trim() || !v.status || !v.consent) {
+      setState({ busy: false, ok: false, err: f.errMissing });
+      return;
+    }
+    setState({ busy: true, ok: false, err: "" });
+    try {
+      const res = await fetch("/.netlify/functions/academy-apply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...v, lang }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        setV(EMPTY);
+        setState({ busy: false, ok: true, err: "" });
+        return;
+      }
+      const err = data.error === "email" ? f.errEmail : data.error === "phone" ? f.errPhone : data.error === "missing" ? f.errMissing : f.errGeneric;
+      setState({ busy: false, ok: false, err });
+    } catch (_) {
+      setState({ busy: false, ok: false, err: f.errGeneric });
+    }
+  };
+
+  if (state.ok) {
+    return (
+      <p className="academy-form-msg academy-form-msg--ok" role="status">
+        {f.success}
+      </p>
+    );
+  }
+
+  return (
+    <form className="academy-form" onSubmit={submit} noValidate>
+      <div className="academy-form-grid">
+        <label>
+          <span>{f.fullName}</span>
+          <input required name="fullName" autoComplete="name" maxLength={120} value={v.fullName} onChange={set("fullName")} />
+        </label>
+        <label>
+          <span>{f.phone}</span>
+          <input required name="phone" type="tel" autoComplete="tel" maxLength={40} value={v.phone} onChange={set("phone")} />
+        </label>
+        <label>
+          <span>{f.email}</span>
+          <input required name="email" type="email" autoComplete="email" maxLength={160} value={v.email} onChange={set("email")} />
+        </label>
+        <label>
+          <span>{f.status}</span>
+          <select required name="status" value={v.status} onChange={set("status")}>
+            <option value="" disabled>
+              {f.statusChoose}
+            </option>
+            {Object.entries(f.statusOptions).map(([key, label]) => (
+              <option key={key} value={key}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          <span>{f.work}</span>
+          <input name="work" maxLength={600} placeholder={f.workHint} value={v.work} onChange={set("work")} />
+        </label>
+        <label>
+          <span>{f.studies}</span>
+          <input name="studies" maxLength={300} placeholder={f.studiesHint} value={v.studies} onChange={set("studies")} />
+        </label>
+        <label className="academy-form-wide">
+          <span>{f.message}</span>
+          <textarea name="message" rows={5} maxLength={2000} placeholder={f.messageHint} value={v.message} onChange={set("message")} />
+        </label>
+      </div>
+      <input className="academy-form-trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={v.website} onChange={set("website")} />
+      <label className="academy-form-check">
+        <input type="checkbox" checked={v.consent} onChange={set("consent")} />
+        <span>
+          {f.consent} (<Link to={privacyPath}>{f.consentLink}</Link>).
+        </span>
+      </label>
+      {state.err && (
+        <p className="academy-form-msg academy-form-msg--err" role="alert">
+          {state.err}
+        </p>
+      )}
+      <button className="academy-btn academy-form-submit" type="submit" disabled={state.busy}>
+        {state.busy ? f.sending : f.submit}
+      </button>
+    </form>
+  );
+};
+
 const Academy = () => {
-  const { t } = useLang();
+  const { t, lang, to } = useLang();
   const a = t.academy;
   const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(a.emailSubject)}`;
 
@@ -41,7 +144,7 @@ const Academy = () => {
           <h1>{a.title}</h1>
           <p className="academy-lead">{a.lead}</p>
           <div className="academy-actions">
-            <a className="academy-btn" href="#kontakt-akademia">
+            <a className="academy-btn" href="#zgloszenie-akademia">
               {a.cta}
             </a>
             <a className="academy-btn academy-btn--ghost" href="#program-akademii">
@@ -128,6 +231,12 @@ const Academy = () => {
             </figure>
           ))}
         </div>
+      </section>
+
+      <section className="academy-section academy-apply" id="zgloszenie-akademia">
+        <Title title={a.form.title} />
+        <p className="academy-section-lead">{a.form.lead}</p>
+        <ApplicationForm f={a.form} lang={lang} privacyPath={to("privacy")} />
       </section>
 
       <section className="academy-contact" id="kontakt-akademia">
