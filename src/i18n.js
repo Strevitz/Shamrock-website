@@ -371,7 +371,7 @@ export const STRINGS = {
         ["120 h", "indywidualnego programu"],
         ["10+ lat", "szkoleniowców w barberingu"],
         ["5 lat", "doświadczenia w szkoleniu ludzi"],
-        ["20+", "wyszkolonych barberów na rynku"],
+        ["60+", "wyszkolonych barberów na rynku"],
       ],
       changeTitle: "Nowy zawód, nowa droga",
       changeText: [
@@ -396,7 +396,7 @@ export const STRINGS = {
       trainersTitle: "Twoi szkoleniowcy",
       trainersText: [
         "Uczą Cię barberzy z ponad 10-letnim doświadczeniem w barberingu i 5-letnim doświadczeniem w szkoleniu ludzi.",
-        "Program i standardy pracy opracowaliśmy sami, na podstawie tego, co naprawdę dzieje się przy fotelu. Wyszkoliliśmy już ponad 20 świetnych barberów, którzy pracują dziś na rynku.",
+        "Program i standardy pracy opracowaliśmy sami, na podstawie tego, co naprawdę dzieje się przy fotelu. Wyszkoliliśmy już ponad 60 świetnych barberów, którzy pracują dziś na rynku.",
       ],
       programTitle: "Program 120 godzin",
       programLead: "Kolejność i tempo dopasowujemy do Ciebie. Każdy moduł łączy teorię z praktyką na modelach.",
@@ -672,7 +672,7 @@ export const STRINGS = {
         ["120 h", "one-to-one programme"],
         ["10+ years", "of trainers' barbering experience"],
         ["5 years", "of experience training people"],
-        ["20+", "barbers trained for the market"],
+        ["60+", "barbers trained for the market"],
       ],
       changeTitle: "A new trade, a new path",
       changeText: [
@@ -697,7 +697,7 @@ export const STRINGS = {
       trainersTitle: "Your trainers",
       trainersText: [
         "You learn from barbers with over 10 years of barbering experience and 5 years of experience training people.",
-        "We built the programme and work standards ourselves, based on what really happens at the chair. We have already trained more than 20 great barbers who now work in the industry.",
+        "We built the programme and work standards ourselves, based on what really happens at the chair. We have already trained more than 60 great barbers who now work in the industry.",
       ],
       programTitle: "The 120-hour programme",
       programLead: "We adapt the order and pace to you. Every module combines theory with practice on models.",
@@ -973,7 +973,7 @@ export const STRINGS = {
         ["120 год", "індивідуальної програми"],
         ["10+ років", "досвіду тренерів у барберингу"],
         ["5 років", "досвіду навчання людей"],
-        ["20+", "підготовлених барберів"],
+        ["60+", "підготовлених барберів"],
       ],
       changeTitle: "Нова професія, новий шлях",
       changeText: [
@@ -998,7 +998,7 @@ export const STRINGS = {
       trainersTitle: "Твої тренери",
       trainersText: [
         "Тебе навчають барбери з понад 10-річним досвідом у барберингу та 5-річним досвідом навчання людей.",
-        "Програму та стандарти роботи ми розробили самі – на основі того, що насправді відбувається біля крісла. Ми вже підготували понад 20 чудових барберів, які сьогодні працюють у професії.",
+        "Програму та стандарти роботи ми розробили самі – на основі того, що насправді відбувається біля крісла. Ми вже підготували понад 60 чудових барберів, які сьогодні працюють у професії.",
       ],
       programTitle: "Програма на 120 годин",
       programLead: "Порядок і темп підлаштовуємо під тебе. Кожен модуль поєднує теорію з практикою на моделях.",
