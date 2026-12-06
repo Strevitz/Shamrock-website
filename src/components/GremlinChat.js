@@ -2,7 +2,8 @@ import React, { useContext, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaPaperPlane, FaTimes } from "react-icons/fa";
 import { RoomContext } from "../context";
-import gremlinImg from "../images/gremlin.webp";
+import gremlinPoster from "../images/gremlin.webp";
+import gremlinAnim from "../images/gremlin-anim.webp";
 import { useLang, servicePath, localizeService } from "../i18n";
 import {
   PHONE_DISPLAY,
@@ -533,6 +534,7 @@ export default function GremlinChat() {
   const [msgs, setMsgs] = useState([]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
+  const [gremlinImg, setGremlinImg] = useState(gremlinPoster);
   const listRef = useRef(null);
   const inputRef = useRef(null);
 
@@ -547,6 +549,26 @@ export default function GremlinChat() {
     if (seen) return undefined;
     const id = setTimeout(() => setTeaser(true), 6000);
     return () => clearTimeout(id);
+  }, []);
+
+  // Animowany (realistyczny) Gremlin ładuje się dopiero po wczytaniu strony, żeby jej nie spowalniać.
+  useEffect(() => {
+    let cancelled = false;
+    try {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    } catch (e) {}
+    const start = () => {
+      const img = new Image();
+      img.onload = () => !cancelled && setGremlinImg(gremlinAnim);
+      img.src = gremlinAnim;
+    };
+    let id;
+    if (document.readyState === "complete") id = setTimeout(start, 800);
+    else window.addEventListener("load", () => (id = setTimeout(start, 800)), { once: true });
+    return () => {
+      cancelled = true;
+      clearTimeout(id);
+    };
   }, []);
 
   useEffect(() => {
