@@ -1710,9 +1710,11 @@ html[lang="uk"] .info h6::first-letter {
 .academy-module h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
 .academy-module p { margin: 0; font-size: 0.95rem; }
 
-.academy-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-.academy-gallery figure { margin: 0; overflow: hidden; }
+.academy-gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
+.academy-gallery figure { margin: 0; overflow: hidden; grid-column: span 2; }
+.academy-gallery figure.academy-gallery-wide { grid-column: span 3; }
 .academy-gallery img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; transition: transform 0.4s ease; }
+.academy-gallery-wide img { aspect-ratio: 4 / 3; }
 .academy-gallery figure:hover img { transform: scale(1.04); }
 
 .academy-contact {
@@ -1756,6 +1758,7 @@ html[lang="uk"] .info h6::first-letter {
   .academy-stats { grid-template-columns: repeat(2, 1fr); }
   .academy-benefits { grid-template-columns: 1fr; }
   .academy-gallery { grid-template-columns: 1fr; }
+  .academy-gallery figure, .academy-gallery figure.academy-gallery-wide { grid-column: auto; }
   .academy-section { padding-top: 3.5rem; }
   .academy-lead { font-size: 1rem; }
   .academy-contact-card { min-width: 0; width: 100%; }

@@ -10,11 +10,15 @@ import banner from "../images/akademia/barber-academy-banner.jpg";
 import photoWork from "../images/gallery/shamrock-03.jpg";
 import photoDetail from "../images/akademia/akademia-detal.jpg";
 import photoChairs from "../images/gallery/shamrock-05.jpg";
+import photoTheory from "../images/akademia/akademia-zajecia-teoria.jpg";
+import photoBook from "../images/akademia/akademia-podrecznik.jpg";
 
 // Podstrona Barber Academy by Shamrock: indywidualny program 120 h,
 // skierowany głównie do osób, które chcą się przebranżowić.
 // Cena nie jest podawana – kontakt telefoniczny lub e-mail.
 const PHOTOS = [
+  { src: photoTheory, pos: "50% 12%", wide: true },
+  { src: photoBook, pos: "50% 55%", wide: true },
   { src: photoWork, pos: "50% 35%" },
   { src: photoDetail, pos: "50% 40%" },
   { src: photoChairs, pos: "50% 45%" },
@@ -226,7 +230,7 @@ const Academy = () => {
         <Title title={a.galleryTitle} />
         <div className="academy-gallery">
           {PHOTOS.map((p, i) => (
-            <figure key={i}>
+            <figure key={i} className={p.wide ? "academy-gallery-wide" : undefined}>
               <img src={p.src} alt={a.photos[i]} loading="lazy" style={{ objectPosition: p.pos }} />
             </figure>
           ))}
