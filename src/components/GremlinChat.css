@@ -340,10 +340,8 @@
   }
 }
 
-/* Otwarte menu (hamburger) – Gremlin, dolny pasek i baner cookies znikają,
-   żeby nie zasłaniały ostatnich podstron; wracają po zamknięciu menu */
-body.nav-open .gch,
-body.nav-open .action-bar,
-body.nav-open .cookie-banner {
+/* Otwarte menu (hamburger) – Gremlin znika, żeby nie zasłaniał ostatnich
+   podstron; wraca po zamknięciu menu */
+body.nav-open .gch {
   display: none !important;
 }

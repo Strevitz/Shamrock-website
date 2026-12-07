@@ -272,7 +272,8 @@ a {
   height: calc(100dvh - 70px);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding-bottom: 1.5rem;
+  /* zapas na dolny pasek Zadzwoń/Rezerwuj/WhatsApp, żeby ostatnie pozycje dało się przewinąć */
+  padding-bottom: calc(80px + env(safe-area-inset-bottom));
 }
 @media screen and (min-width: 935px) {
   .nav-btn {
