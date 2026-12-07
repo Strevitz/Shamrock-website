@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import logo from "../images/logo_white.png";
 import { HamburgerCollapse } from "react-animated-burgers";
 import { Link, NavLink } from "react-router-dom";
@@ -32,6 +32,19 @@ export default function Navbar() {
   const [isActive, setActive] = useState(false);
   const { lang, t, to, location } = useLang();
   const close = () => setActive(false);
+
+  // Gdy menu (hamburger) jest otwarte, chowamy czat Gremlina,
+  // żeby nie zasłaniał ostatnich pozycji menu.
+  useEffect(() => {
+    if (typeof document === "undefined") return undefined;
+    document.body.classList.toggle("nav-open", isActive);
+    return () => document.body.classList.remove("nav-open");
+  }, [isActive]);
+
+  // Zmiana podstrony zawsze zamyka menu.
+  useEffect(() => {
+    setActive(false);
+  }, [location.pathname]);
   return (
     <nav className="navbar">
       <div className="nav-center">

@@ -268,7 +268,12 @@ a {
 }
 
 .show-nav {
-  height: 100vh;
+  height: calc(100vh - 70px);
+  height: calc(100dvh - 70px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  /* zapas na dolny pasek Zadzwoń/Rezerwuj/WhatsApp, żeby ostatnie pozycje dało się przewinąć */
+  padding-bottom: calc(80px + env(safe-area-inset-bottom));
 }
 @media screen and (min-width: 935px) {
   .nav-btn {
@@ -287,6 +292,10 @@ a {
   .nav-links a {
     margin: 0 1rem;
     padding: 0.5rem 0;
+  }
+  .show-nav {
+    overflow: visible;
+    padding-bottom: 0;
   }
 }
 /* end of navbar */
